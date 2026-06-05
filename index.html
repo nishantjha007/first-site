@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iti Iti Yogashram | Awaken Your Practice</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --sage:#4a5c45;
+  --deep:#1a2218;
+  --gold:#c9a84c;
+  --gold-light:#e8cc88;
+  --cream:#f5f0e8;
+  --muted:#b8c4b4;
+  --glass:rgba(255,255,255,0.05);
+  --border:rgba(201,168,76,0.2);
+}
+html{scroll-behavior:smooth;}
+
+/* Base */
+body{
+  background:#111a0f;
+  color:var(--cream);
+  font-family:'Jost',sans-serif;
+  font-weight:300;
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* Custom cursor */
+.cursor{
+  width:10px;height:10px;
+  background:var(--gold);
+  border-radius:50%;
+  position:fixed;top:0;left:0;
+  pointer-events:none;z-index:9999;
+  transition:transform 0.15s ease;
+  mix-blend-mode:difference;
+}
+.cursor-ring{
+  width:36px;height:36px;
+  border:1px solid rgba(201,168,76,0.5);
+  border-radius:50%;
+  position:fixed;top:0;left:0;
+  pointer-events:none;z-index:9998;
+  transition:transform 0.4s ease, width 0.3s, height 0.3s;
+}
+
+/* Grain overlay */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:9990;
+  opacity:.5;
+}
+
+/* Navbar */
+nav{
+  position:fixed;width:100%;top:0;z-index:1000;
+  padding:24px 60px;
+  display:flex;justify-content:space-between;align-items:center;
+  transition:all 0.5s;
+}
+nav.scrolled{
+  background:rgba(17,26,15,0.92);
+  backdrop-filter:blur(24px);
+  padding:16px 60px;
+  border-bottom:1px solid var(--border);
+}
+.logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.6rem;font-weight:300;
+  letter-spacing:0.12em;
+  color:var(--cream);
+  text-decoration:none;
+}
+.logo em{color:var(--gold);font-style:normal;}
+.nav-links{display:flex;gap:36px;align-items:center;}
+.nav-links a{
+  text-decoration:none;color:var(--muted);
+  font-size:0.8rem;letter-spacing:0.18em;text-transform:uppercase;
+  transition:color 0.3s;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;
+  width:0;height:1px;background:var(--gold);
+  transition:width 0.3s;
+}
+.nav-links a:hover{color:var(--gold);}
+.nav-links a:hover::after{width:100%;}
+.nav-cta{
+  padding:10px 26px;border:1px solid var(--gold);
+  color:var(--gold);font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;
+  text-decoration:none;transition:all 0.3s;
+}
+.nav-cta:hover{background:var(--gold);color:var(--deep);}
+
+/* Mobile menu */
+.menu-toggle{
+  display:none;flex-direction:column;gap:5px;
+  background:none;border:none;cursor:pointer;padding:5px;
+}
+.menu-toggle span{
+  display:block;width:24px;height:1px;
+  background:var(--cream);transition:all 0.3s;
+}
+.mobile-nav{
+  display:none;
+  position:fixed;inset:0;
+  background:rgba(17,26,15,0.98);
+  z-index:999;
+  flex-direction:column;
+  justify-content:center;align-items:center;
+  gap:36px;
+}
+.mobile-nav.open{display:flex;}
+.mobile-nav a{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.5rem;font-weight:300;
+  color:var(--cream);text-decoration:none;
+  letter-spacing:0.08em;
+  transition:color 0.3s;
+}
+.mobile-nav a:hover{color:var(--gold);}
+.mobile-close{
+  position:absolute;top:30px;right:40px;
+  background:none;border:none;color:var(--muted);
+  font-size:2rem;cursor:pointer;
+}
+
+/* Hero */
+.hero{
+  min-height:100vh;
+  display:flex;align-items:center;
+  padding:0 60px;
+  position:relative;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 80% at 70% 50%, rgba(74,92,69,0.35) 0%, transparent 70%),
+             radial-gradient(ellipse 50% 60% at 20% 80%, rgba(30,40,25,0.8) 0%, transparent 60%);
+}
+.hero-img{
+  position:absolute;right:0;top:0;width:52%;height:100%;
+  object-fit:cover;opacity:0.45;
+  mask-image:linear-gradient(to left, rgba(0,0,0,0.9) 30%, transparent 100%);
+  -webkit-mask-image:linear-gradient(to left, rgba(0,0,0,0.9) 30%, transparent 100%);
+}
+.hero-content{
+  position:relative;max-width:680px;
+  padding-top:100px;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:10px;
+  border:1px solid var(--border);padding:8px 20px;
+  border-radius:100px;margin-bottom:40px;
+  font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--gold-light);
+}
+.hero-badge::before{
+  content:'';width:6px;height:6px;
+  border-radius:50%;background:var(--gold);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(1.3);}}
+.hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3.2rem,6vw,6rem);
+  font-weight:300;line-height:1.05;
+  margin-bottom:32px;
+  letter-spacing:-0.01em;
+}
+.hero h1 em{
+  font-style:italic;color:var(--gold);
+  display:block;
+}
+.hero-desc{
+  font-size:1rem;color:var(--muted);line-height:1.85;
+  max-width:480px;margin-bottom:52px;
+}
+.hero-actions{display:flex;gap:20px;align-items:center;flex-wrap:wrap;}
+.btn-primary{
+  padding:16px 40px;background:var(--gold);color:var(--deep);
+  font-family:'Jost',sans-serif;font-size:0.78rem;
+  font-weight:500;letter-spacing:0.18em;text-transform:uppercase;
+  text-decoration:none;transition:all 0.3s;
+  position:relative;overflow:hidden;
+}
+.btn-primary::before{
+  content:'';position:absolute;inset:0;
+  background:var(--gold-light);transform:scaleX(0);transform-origin:right;
+  transition:transform 0.4s cubic-bezier(.7,0,.3,1);
+}
+.btn-primary:hover::before{transform:scaleX(1);transform-origin:left;}
+.btn-primary span{position:relative;}
+.btn-ghost{
+  font-size:0.78rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;
+  display:flex;align-items:center;gap:10px;
+  transition:color 0.3s;
+}
+.btn-ghost:hover{color:var(--cream);}
+.btn-ghost::after{
+  content:'→';transition:transform 0.3s;
+}
+.btn-ghost:hover::after{transform:translateX(4px);}
+.hero-scroll{
+  position:absolute;bottom:50px;left:60px;
+  display:flex;align-items:center;gap:16px;
+  font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--muted);
+}
+.scroll-line{
+  width:60px;height:1px;background:var(--border);
+  position:relative;overflow:hidden;
+}
+.scroll-line::after{
+  content:'';position:absolute;top:0;left:-100%;
+  width:100%;height:100%;background:var(--gold);
+  animation:scroll-anim 2s ease-in-out infinite;
+}
+@keyframes scroll-anim{0%{left:-100%;}100%{left:100%;}}
+
+/* Section base */
+section{padding:120px 60px;}
+.label{
+  font-size:0.7rem;letter-spacing:0.25em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:20px;
+}
+.section-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.4rem,4vw,3.8rem);
+  font-weight:300;line-height:1.1;margin-bottom:24px;
+}
+.section-title em{font-style:italic;color:var(--gold);}
+.section-sub{color:var(--muted);line-height:1.8;max-width:560px;}
+
+/* Reveal animations */
+.reveal{opacity:0;transform:translateY(50px);transition:opacity 0.9s cubic-bezier(.2,0,.3,1),transform 0.9s cubic-bezier(.2,0,.3,1);}
+.reveal.in{opacity:1;transform:none;}
+.reveal-delay-1{transition-delay:0.1s;}
+.reveal-delay-2{transition-delay:0.2s;}
+.reveal-delay-3{transition-delay:0.3s;}
+.reveal-delay-4{transition-delay:0.4s;}
+
+/* Philosophy / features */
+.philosophy{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:100px;align-items:center;
+}
+.philosophy-text{}
+.philosophy-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:2px;
+}
+.phi-card{
+  background:rgba(74,92,69,0.12);
+  border:1px solid rgba(74,92,69,0.25);
+  padding:36px 30px;
+  transition:all 0.4s;
+  position:relative;overflow:hidden;
+}
+.phi-card::after{
+  content:'';position:absolute;bottom:0;left:0;
+  width:0;height:2px;background:var(--gold);
+  transition:width 0.4s;
+}
+.phi-card:hover{background:rgba(74,92,69,0.22);border-color:var(--border);}
+.phi-card:hover::after{width:100%;}
+.phi-icon{font-size:1.8rem;margin-bottom:18px;}
+.phi-card h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.3rem;font-weight:400;
+  color:var(--cream);margin-bottom:10px;
+}
+.phi-card p{font-size:0.85rem;color:var(--muted);line-height:1.7;}
+
+/* Stats ribbon */
+.stats-section{
+  padding:80px 60px;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  background:rgba(201,168,76,0.03);
+}
+.stats-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:0;
+}
+.stat{
+  text-align:center;
+  padding:50px 20px;
+  border-right:1px solid var(--border);
+}
+.stat:last-child{border-right:none;}
+.stat-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.6rem,4vw,4rem);
+  font-weight:300;color:var(--gold);
+  line-height:1;margin-bottom:12px;
+}
+.stat p{font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);}
+
+/* Programs */
+.programs-header{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  margin-bottom:70px;flex-wrap:wrap;gap:20px;
+}
+.programs-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:2px;
+}
+.program{
+  position:relative;overflow:hidden;
+  background:rgba(26,34,24,0.6);
+  border:1px solid rgba(74,92,69,0.2);
+  padding:50px 40px;min-height:380px;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  transition:all 0.5s;
+  cursor:pointer;
+}
+.program-img{
+  position:absolute;inset:0;
+  object-fit:cover;width:100%;height:100%;
+  opacity:0.12;transition:opacity 0.5s;
+}
+.program:hover .program-img{opacity:0.22;}
+.program-inner{position:relative;}
+.program-tag{
+  font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:14px;
+}
+.program h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.9rem;font-weight:300;
+  margin-bottom:16px;line-height:1.15;
+}
+.program p{font-size:0.87rem;color:var(--muted);line-height:1.7;margin-bottom:28px;}
+.program-link{
+  font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--gold);text-decoration:none;
+  display:flex;align-items:center;gap:10px;
+  transition:gap 0.3s;
+}
+.program:hover .program-link{gap:16px;}
+.program-duration{
+  position:absolute;top:30px;right:30px;
+  font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--muted);border:1px solid var(--border);
+  padding:6px 14px;
+}
+.program:hover{border-color:rgba(201,168,76,0.4);transform:translateY(-4px);}
+
+/* Testimonials */
+.testimonials-section{
+  background:rgba(74,92,69,0.07);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+.testimonials-wrapper{
+  display:grid;grid-template-columns:1fr 2fr;gap:80px;align-items:start;
+}
+.testimonials-nav{
+  display:flex;flex-direction:column;gap:0;
+  position:sticky;top:140px;
+}
+.t-nav-item{
+  padding:20px 0;
+  border-bottom:1px solid rgba(74,92,69,0.25);
+  cursor:pointer;transition:all 0.3s;
+  display:flex;align-items:center;gap:14px;
+}
+.t-nav-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:rgba(74,92,69,0.4);
+  transition:all 0.3s;flex-shrink:0;
+}
+.t-nav-item.active .t-nav-dot{background:var(--gold);transform:scale(1.5);}
+.t-nav-item h4{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.1rem;font-weight:400;color:var(--muted);
+  transition:color 0.3s;
+}
+.t-nav-item.active h4{color:var(--cream);}
+.t-nav-item p{font-size:0.78rem;color:rgba(184,196,180,0.5);}
+
+.testimonials-cards{position:relative;}
+.testimonial{
+  display:none;
+}
+.testimonial.active{display:block;animation:fadeUp 0.5s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:none;}}
+.testimonial-quote{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.5rem,2.5vw,2.1rem);
+  font-weight:300;line-height:1.5;
+  color:var(--cream);margin-bottom:40px;
+  font-style:italic;
+}
+.testimonial-quote::before{
+  content:'\201C';font-size:5rem;color:var(--gold);
+  opacity:0.3;display:block;line-height:0.5;margin-bottom:20px;
+  font-style:normal;
+}
+.testimonial-author{
+  display:flex;align-items:center;gap:20px;
+}
+.testimonial-avatar{
+  width:52px;height:52px;border-radius:50%;
+  object-fit:cover;border:2px solid var(--border);
+}
+.testimonial-info h4{
+  font-size:0.9rem;font-weight:500;color:var(--cream);
+  margin-bottom:3px;
+}
+.testimonial-info p{font-size:0.78rem;color:var(--muted);}
+.testimonial-stars{
+  color:var(--gold);font-size:0.9rem;margin-bottom:4px;letter-spacing:2px;
+}
+
+/* Schedule / FAQ Accordion */
+.faq-section{}
+.faq-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;
+}
+.accordion{margin-top:20px;}
+.acc-item{
+  border-bottom:1px solid rgba(74,92,69,0.25);
+  overflow:hidden;
+}
+.acc-toggle{
+  width:100%;background:none;border:none;
+  color:var(--cream);
+  font-family:'Jost',sans-serif;font-size:0.95rem;
+  font-weight:400;letter-spacing:0.04em;
+  text-align:left;padding:24px 0;
+  display:flex;justify-content:space-between;align-items:center;
+  cursor:pointer;transition:color 0.3s;
+}
+.acc-toggle:hover{color:var(--gold);}
+.acc-icon{
+  width:28px;height:28px;border:1px solid var(--border);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;flex-shrink:0;
+  transition:all 0.3s;color:var(--gold);
+}
+.acc-item.open .acc-icon{transform:rotate(45deg);background:var(--gold);color:var(--deep);border-color:var(--gold);}
+.acc-body{
+  max-height:0;overflow:hidden;
+  transition:max-height 0.4s cubic-bezier(.2,0,.3,1);
+}
+.acc-body-inner{
+  padding-bottom:24px;
+  font-size:0.87rem;color:var(--muted);line-height:1.85;
+}
+.acc-item.open .acc-body{max-height:200px;}
+
+/* Schedule visual */
+.schedule-card{
+  background:rgba(26,34,24,0.8);
+  border:1px solid var(--border);
+  padding:40px;
+}
+.schedule-day{
+  display:flex;align-items:flex-start;gap:20px;
+  padding:16px 0;
+  border-bottom:1px solid rgba(74,92,69,0.2);
+}
+.schedule-day:last-child{border-bottom:none;}
+.schedule-time{
+  font-size:0.72rem;letter-spacing:0.1em;
+  color:var(--muted);min-width:70px;
+  padding-top:4px;
+}
+.schedule-info h4{
+  font-size:0.92rem;font-weight:500;
+  color:var(--cream);margin-bottom:4px;
+}
+.schedule-info p{font-size:0.78rem;color:var(--muted);}
+.schedule-badge{
+  margin-left:auto;padding:4px 12px;
+  font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;
+  border:1px solid var(--border);color:var(--muted);
+  white-space:nowrap;
+}
+.schedule-badge.live{
+  border-color:rgba(74,150,74,0.4);
+  color:#7dc97d;background:rgba(74,150,74,0.08);
+}
+
+/* CTA */
+.cta-section{
+  text-align:center;
+  padding:160px 60px;
+  background:linear-gradient(to bottom, transparent, rgba(201,168,76,0.06), transparent);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  position:relative;
+}
+.cta-ornament{
+  font-family:'Cormorant Garamond',serif;
+  font-size:12rem;font-weight:300;
+  color:rgba(201,168,76,0.04);
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  white-space:nowrap;pointer-events:none;
+  font-style:italic;
+  user-select:none;
+}
+.cta-section .label{margin-bottom:24px;}
+.cta-section .section-title{
+  max-width:700px;margin:0 auto 24px;
+}
+.cta-section p{
+  color:var(--muted);margin:0 auto 50px;
+  max-width:500px;line-height:1.8;
+}
+.cta-actions{
+  display:flex;gap:24px;justify-content:center;
+  flex-wrap:wrap;
+}
+.btn-outline{
+  padding:16px 40px;border:1px solid var(--border);
+  color:var(--cream);font-size:0.78rem;
+  font-weight:400;letter-spacing:0.18em;text-transform:uppercase;
+  text-decoration:none;transition:all 0.3s;
+  font-family:'Jost',sans-serif;
+}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);}
+
+/* Footer */
+footer{
+  padding:80px 60px 50px;
+  border-top:1px solid var(--border);
+}
+.footer-grid{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;
+  margin-bottom:60px;
+}
+.footer-brand .logo{display:block;margin-bottom:20px;}
+.footer-brand p{
+  font-size:0.83rem;color:var(--muted);
+  line-height:1.8;max-width:280px;
+}
+.footer-col h5{
+  font-size:0.7rem;letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:24px;
+}
+.footer-col a{
+  display:block;font-size:0.83rem;color:var(--muted);
+  text-decoration:none;margin-bottom:12px;
+  transition:color 0.3s;
+}
+.footer-col a:hover{color:var(--cream);}
+.footer-bottom{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:30px;border-top:1px solid rgba(74,92,69,0.2);
+  flex-wrap:wrap;gap:16px;
+}
+.footer-bottom p{font-size:0.78rem;color:rgba(184,196,180,0.4);}
+
+/* Social links */
+.socials{display:flex;gap:16px;}
+.social-link{
+  width:38px;height:38px;border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--muted);text-decoration:none;font-size:0.9rem;
+  transition:all 0.3s;
+}
+.social-link:hover{border-color:var(--gold);color:var(--gold);}
+
+/* Progress bar */
+.progress-bar{
+  position:fixed;top:0;left:0;height:2px;
+  background:var(--gold);z-index:9999;
+  transition:width 0.1s;
+}
+
+/* Form inline */
+.cta-form{
+  display:flex;gap:0;max-width:480px;margin:0 auto 30px;
+}
+.cta-form input{
+  flex:1;padding:16px 24px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid var(--border);border-right:none;
+  color:var(--cream);font-family:'Jost',sans-serif;
+  font-size:0.88rem;outline:none;
+  transition:border-color 0.3s;
+}
+.cta-form input::placeholder{color:rgba(184,196,180,0.4);}
+.cta-form input:focus{border-color:var(--gold);}
+.cta-form button{
+  padding:16px 30px;background:var(--gold);
+  border:none;color:var(--deep);
+  font-family:'Jost',sans-serif;font-size:0.78rem;
+  font-weight:500;letter-spacing:0.15em;text-transform:uppercase;
+  cursor:pointer;transition:background 0.3s;white-space:nowrap;
+}
+.cta-form button:hover{background:var(--gold-light);}
+.form-success{
+  display:none;
+  color:var(--gold);font-size:0.9rem;
+  padding:12px;border:1px solid var(--border);
+  max-width:480px;margin:0 auto;text-align:center;
+}
+
+/* Marquee */
+.marquee-wrap{
+  padding:28px 0;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  overflow:hidden;background:rgba(201,168,76,0.02);
+}
+.marquee-track{
+  display:flex;white-space:nowrap;
+  animation:marquee 28s linear infinite;
+}
+.marquee-track:hover{animation-play-state:paused;}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.marquee-item{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.1rem;font-style:italic;
+  color:var(--muted);margin:0 40px;
+  flex-shrink:0;
+}
+.marquee-item em{color:var(--gold);font-style:normal;margin:0 12px;}
+
+/* Responsive */
+@media(max-width:1100px){
+  nav{padding:20px 36px;}
+  nav.scrolled{padding:14px 36px;}
+  .hero,.stats-section{padding-left:36px;padding-right:36px;}
+  section{padding:100px 36px;}
+  .philosophy{grid-template-columns:1fr;gap:60px;}
+  .testimonials-wrapper{grid-template-columns:1fr;gap:50px;}
+  .testimonials-nav{position:static;flex-direction:row;flex-wrap:wrap;}
+  .t-nav-item{border-bottom:none;border-right:1px solid rgba(74,92,69,0.25);}
+  .t-nav-item:last-child{border-right:none;}
+  footer .footer-grid{grid-template-columns:1fr 1fr;gap:40px;}
+}
+@media(max-width:900px){
+  .programs-grid{grid-template-columns:1fr;}
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .stat{border-right:none;border-bottom:1px solid var(--border);padding:30px 20px;}
+  .faq-grid{grid-template-columns:1fr;}
+  .nav-links{display:none;}
+  .menu-toggle{display:flex;}
+  body{cursor:auto;}
+  .cursor,.cursor-ring{display:none;}
+}
+@media(max-width:600px){
+  nav{padding:18px 24px;}
+  .hero{padding:0 24px;}
+  section{padding:80px 24px;}
+  .hero h1{font-size:2.8rem;}
+  .stats-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .hero-scroll{display:none;}
+  .cta-form{flex-direction:column;}
+  .cta-form input{border-right:1px solid var(--border);border-bottom:none;}
+  .cta-section{padding:100px 24px;}
+  footer{padding:60px 24px 40px;}
+  .footer-bottom{flex-direction:column;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progress"></div>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav id="navbar">
+  <a href="#" class="logo">Iti Iti <em>Yogashram</em></a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#programs">Programs</a>
+    <a href="#reviews">Stories</a>
+    <a href="#schedule">Schedule</a>
+    <a href="#contact" class="nav-cta">Join Now</a>
+  </div>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-close" id="mobileClose">×</button>
+  <a href="#about" class="mobile-link">About</a>
+  <a href="#programs" class="mobile-link">Programs</a>
+  <a href="#reviews" class="mobile-link">Stories</a>
+  <a href="#schedule" class="mobile-link">Schedule</a>
+  <a href="#contact" class="mobile-link">Join Now</a>
+</div>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <img class="hero-img" src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=1400&auto=format&fit=crop" alt="Yoga practice" loading="eager">
+  <div class="hero-content">
+    <div class="hero-badge">Varanasi & Online — Est. 2019</div>
+    <h1>
+      Still the mind.<br>
+      <em>Awaken the self.</em>
+    </h1>
+    <p class="hero-desc">Iti Iti Yogashram bridges ancient Vedic wisdom with modern wellness — guiding you toward deeper balance, vitality, and inner clarity through immersive practice.</p>
+    <div class="hero-actions">
+      <a href="#programs" class="btn-primary"><span>Explore Programs</span></a>
+      <a href="#about" class="btn-ghost">Our philosophy</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- Marquee -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Morning Flow <em>✦</em></span>
+    <span class="marquee-item">Pranayama <em>✦</em></span>
+    <span class="marquee-item">Restorative Yoga <em>✦</em></span>
+    <span class="marquee-item">Teacher Training <em>✦</em></span>
+    <span class="marquee-item">Meditation <em>✦</em></span>
+    <span class="marquee-item">Yin Yoga <em>✦</em></span>
+    <span class="marquee-item">Ayurveda <em>✦</em></span>
+    <span class="marquee-item">Sound Healing <em>✦</em></span>
+    <span class="marquee-item">Morning Flow <em>✦</em></span>
+    <span class="marquee-item">Pranayama <em>✦</em></span>
+    <span class="marquee-item">Restorative Yoga <em>✦</em></span>
+    <span class="marquee-item">Teacher Training <em>✦</em></span>
+    <span class="marquee-item">Meditation <em>✦</em></span>
+    <span class="marquee-item">Yin Yoga <em>✦</em></span>
+    <span class="marquee-item">Ayurveda <em>✦</em></span>
+    <span class="marquee-item">Sound Healing <em>✦</em></span>
+  </div>
+</div>
+
+<!-- Philosophy -->
+<section id="about">
+  <div class="philosophy">
+    <div class="philosophy-text">
+      <p class="label reveal">Our Philosophy</p>
+      <h2 class="section-title reveal reveal-delay-1">Ancient wisdom<br><em>modern lives</em></h2>
+      <p class="section-sub reveal reveal-delay-2">We believe yoga is not a fitness routine — it is a path. Our teachers hold deep roots in classical Indian traditions, weaving asana, pranayama, and philosophy into every session with intention and care.</p>
+    </div>
+    <div class="philosophy-grid reveal reveal-delay-1">
+      <div class="phi-card">
+        <div class="phi-icon">🌿</div>
+        <h3>Rooted Tradition</h3>
+        <p>Classical Hatha and Ashtanga lineage taught by masters with decades of dedicated practice.</p>
+      </div>
+      <div class="phi-card">
+        <div class="phi-icon">🧘</div>
+        <h3>Mindful Presence</h3>
+        <p>Each session integrates breath awareness, meditation, and conscious movement.</p>
+      </div>
+      <div class="phi-card">
+        <div class="phi-icon">💛</div>
+        <h3>Tailored Journey</h3>
+        <p>No two paths are the same. We craft personalized practices for every body and every stage.</p>
+      </div>
+      <div class="phi-card">
+        <div class="phi-icon">🌍</div>
+        <h3>Global Sangha</h3>
+        <p>Join a warm international community of 25,000+ practitioners growing together.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<div class="stats-section">
+  <div class="stats-grid">
+    <div class="stat reveal">
+      <div class="stat-num"><span class="counter" data-target="25000">0</span>+</div>
+      <p>Students Worldwide</p>
+    </div>
+    <div class="stat reveal reveal-delay-1">
+      <div class="stat-num"><span class="counter" data-target="120">0</span></div>
+      <p>Certified Mentors</p>
+    </div>
+    <div class="stat reveal reveal-delay-2">
+      <div class="stat-num"><span class="counter" data-target="40">0</span></div>
+      <p>Countries Reached</p>
+    </div>
+    <div class="stat reveal reveal-delay-3">
+      <div class="stat-num"><span class="counter" data-target="98">0</span>%</div>
+      <p>Satisfaction Rate</p>
+    </div>
+  </div>
+</div>
+
+<!-- Programs -->
+<section id="programs">
+  <div class="programs-header">
+    <div>
+      <p class="label reveal">Our Programs</p>
+      <h2 class="section-title reveal reveal-delay-1">Every stage of<br><em>your journey</em></h2>
+    </div>
+    <p class="section-sub reveal" style="max-width:380px">From your very first sun salutation to a full teacher certification — we walk beside you.</p>
+  </div>
+  <div class="programs-grid">
+    <div class="program reveal">
+      <img class="program-img" src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800&auto=format&fit=crop" alt="">
+      <div class="program-inner">
+        <div class="program-tag">Beginner — Intermediate</div>
+        <h3>Morning Flow</h3>
+        <p>Energize your body with a flowing sequence designed to awaken focus, mobility, and presence — the perfect way to greet each day.</p>
+        <a href="#contact" class="program-link">Enrol Now →</a>
+      </div>
+      <span class="program-duration">45 min / day</span>
+    </div>
+    <div class="program reveal reveal-delay-1">
+      <img class="program-img" src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?q=80&w=800&auto=format&fit=crop" alt="">
+      <div class="program-inner">
+        <div class="program-tag">All Levels</div>
+        <h3>Stress Relief & Restoration</h3>
+        <p>Gentle asana paired with guided pranayama and yoga nidra — a sanctuary for overstimulated modern minds and bodies.</p>
+        <a href="#contact" class="program-link">Enrol Now →</a>
+      </div>
+      <span class="program-duration">60 min / day</span>
+    </div>
+    <div class="program reveal reveal-delay-2">
+      <img class="program-img" src="https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?q=80&w=800&auto=format&fit=crop" alt="">
+      <div class="program-inner">
+        <div class="program-tag">Advanced — Certification</div>
+        <h3>200hr Teacher Training</h3>
+        <p>An immersive, internationally accredited program weaving asana, anatomy, philosophy, and the art of skillful teaching.</p>
+        <a href="#contact" class="program-link">Apply Now →</a>
+      </div>
+      <span class="program-duration">200 hr total</span>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section id="reviews" class="testimonials-section">
+  <div class="testimonials-wrapper">
+    <div>
+      <p class="label reveal">Student Stories</p>
+      <h2 class="section-title reveal reveal-delay-1">Voices of<br><em>transformation</em></h2>
+      <div class="testimonials-nav" id="tNav">
+        <div class="t-nav-item active" data-index="0">
+          <div class="t-nav-dot"></div>
+          <div>
+            <h4>Priya Sharma</h4>
+            <p>Mumbai, India</p>
+          </div>
+        </div>
+        <div class="t-nav-item" data-index="1">
+          <div class="t-nav-dot"></div>
+          <div>
+            <h4>David Wilson</h4>
+            <p>London, UK</p>
+          </div>
+        </div>
+        <div class="t-nav-item" data-index="2">
+          <div class="t-nav-dot"></div>
+          <div>
+            <h4>Neha Kapoor</h4>
+            <p>Bengaluru, India</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonials-cards reveal reveal-delay-2">
+      <div class="testimonial active" data-index="0">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-quote">Within six months my health transformed completely. I sleep deeply, move freely, and feel lighter in both body and spirit. The instructors see you — truly see you — and guide you with remarkable wisdom.</p>
+        <div class="testimonial-author">
+          <img class="testimonial-avatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=100&h=100&auto=format&fit=crop" alt="Priya Sharma">
+          <div class="testimonial-info">
+            <h4>Priya Sharma</h4>
+            <p>Yoga student for 18 months · Morning Flow & Meditation</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial" data-index="1">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-quote">I came sceptical and left humbled. The way philosophy, movement and community are woven together is unlike any online program I have encountered. This is yoga as a living practice, not a fitness class.</p>
+        <div class="testimonial-author">
+          <img class="testimonial-avatar" src="https://images.unsplash.com/photo-1568602471122-7832951cc4c5?q=80&w=100&h=100&auto=format&fit=crop" alt="David Wilson">
+          <div class="testimonial-info">
+            <h4>David Wilson</h4>
+            <p>200hr Teacher Training graduate · 2024</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial" data-index="2">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-quote">This platform is a rare thing — it genuinely helps you stay consistent without pressure. The community warmth, the structured curriculum, and the depth of guidance have made yoga a true part of my daily rhythm.</p>
+        <div class="testimonial-author">
+          <img class="testimonial-avatar" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=100&h=100&auto=format&fit=crop" alt="Neha Kapoor">
+          <div class="testimonial-info">
+            <h4>Neha Kapoor</h4>
+            <p>Stress Relief program · Bengaluru, India</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Schedule + FAQ -->
+<section id="schedule">
+  <div class="faq-grid">
+    <div>
+      <p class="label reveal">Weekly Schedule</p>
+      <h2 class="section-title reveal reveal-delay-1">Live sessions<br><em>every week</em></h2>
+      <div class="schedule-card reveal reveal-delay-2">
+        <div class="schedule-day">
+          <div class="schedule-time">06:00 AM</div>
+          <div class="schedule-info">
+            <h4>Morning Flow</h4>
+            <p>With Guruji Arjun · Mon, Wed, Fri</p>
+          </div>
+          <span class="schedule-badge live">Live</span>
+        </div>
+        <div class="schedule-day">
+          <div class="schedule-time">07:30 AM</div>
+          <div class="schedule-info">
+            <h4>Pranayama & Meditation</h4>
+            <p>With Ananya Ji · Daily</p>
+          </div>
+          <span class="schedule-badge live">Live</span>
+        </div>
+        <div class="schedule-day">
+          <div class="schedule-time">06:00 PM</div>
+          <div class="schedule-info">
+            <h4>Restorative Evening Yoga</h4>
+            <p>With Meera Ji · Tue, Thu, Sat</p>
+          </div>
+          <span class="schedule-badge">Recorded</span>
+        </div>
+        <div class="schedule-day">
+          <div class="schedule-time">08:00 PM</div>
+          <div class="schedule-info">
+            <h4>Philosophy & Satsang</h4>
+            <p>Group discussion · Sunday</p>
+          </div>
+          <span class="schedule-badge">Community</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <p class="label reveal">Common Questions</p>
+      <h2 class="section-title reveal reveal-delay-1">Everything<br><em>you need to know</em></h2>
+      <div class="accordion reveal reveal-delay-2">
+        <div class="acc-item open">
+          <button class="acc-toggle">
+            Do I need prior experience?
+            <span class="acc-icon">+</span>
+          </button>
+          <div class="acc-body">
+            <p class="acc-body-inner">Not at all. Our programs are thoughtfully designed for every level — from complete beginners to seasoned practitioners. Each class specifies its experience level clearly.</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-toggle">
+            Are classes available on-demand?
+            <span class="acc-icon">+</span>
+          </button>
+          <div class="acc-body">
+            <p class="acc-body-inner">Yes. All live sessions are recorded and available in your member library within 2 hours of completion, so you can practice any time at your own pace.</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-toggle">
+            What equipment do I need?
+            <span class="acc-icon">+</span>
+          </button>
+          <div class="acc-body">
+            <p class="acc-body-inner">A yoga mat, comfortable clothing, and a quiet space. Some restorative practices benefit from a bolster or blocks — we'll guide you on what's helpful as you progress.</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-toggle">
+            Is the teacher training accredited?
+            <span class="acc-icon">+</span>
+          </button>
+          <div class="acc-body">
+            <p class="acc-body-inner">Yes — our 200hr program is registered with Yoga Alliance (RYS 200). Upon completion you receive an internationally recognised certification to teach professionally worldwide.</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-toggle">
+            Can I cancel my membership?
+            <span class="acc-icon">+</span>
+          </button>
+          <div class="acc-body">
+            <p class="acc-body-inner">Absolutely. You can cancel anytime with no penalty. We also offer a full 14-day refund guarantee if you're not completely satisfied with your experience.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contact" class="cta-section">
+  <div class="cta-ornament" aria-hidden="true">ॐ</div>
+  <p class="label reveal">Begin Today</p>
+  <h2 class="section-title reveal reveal-delay-1">Your practice<br><em>starts here</em></h2>
+  <p class="reveal reveal-delay-2">Join thousands of practitioners from 40 countries. Your first 14 days are completely free — no credit card required.</p>
+  <div class="cta-form reveal reveal-delay-3" id="ctaForm">
+    <input type="email" id="emailInput" placeholder="Enter your email address">
+    <button onclick="handleSubscribe()">Start Free Trial</button>
+  </div>
+  <div class="form-success" id="formSuccess">
+    ✦ Welcome! Check your inbox for your free trial access.
+  </div>
+  <div class="cta-actions reveal reveal-delay-4">
+    <a href="#programs" class="btn-outline">View All Programs</a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo">Iti Iti <em>Yogashram</em></a>
+      <p>Ancient wisdom for modern lives. Join our global community of seekers and practitioners walking the path of yoga.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Practice</h5>
+      <a href="#">Morning Flow</a>
+      <a href="#">Stress Relief</a>
+      <a href="#">Teacher Training</a>
+      <a href="#">Meditation</a>
+      <a href="#">Yin Yoga</a>
+    </div>
+    <div class="footer-col">
+      <h5>Learn</h5>
+      <a href="#">Blog</a>
+      <a href="#">Podcast</a>
+      <a href="#">Philosophy</a>
+      <a href="#">Ayurveda</a>
+    </div>
+    <div class="footer-col">
+      <h5>Connect</h5>
+      <a href="#">Instagram</a>
+      <a href="#">YouTube</a>
+      <a href="#">Community</a>
+      <a href="#">Contact Us</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Iti Iti Yogashram &nbsp;·&nbsp; A Fictional Wellness Startup</p>
+    <div class="socials">
+      <a href="#" class="social-link" aria-label="Instagram">✦</a>
+      <a href="#" class="social-link" aria-label="YouTube">▷</a>
+      <a href="#" class="social-link" aria-label="Community">◈</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Custom cursor
+const cursor=document.getElementById('cursor');
+const ring=document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cursor.style.transform=`translate(${mx-5}px,${my-5}px)`;
+});
+function animRing(){
+  rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;
+  ring.style.transform=`translate(${rx-18}px,${ry-18}px)`;
+  requestAnimationFrame(animRing);
+}
+animRing();
+document.querySelectorAll('a,button,.phi-card,.program,.t-nav-item,.acc-toggle').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{
+    cursor.style.transform+=' scale(2.5)';
+    ring.style.width='54px';ring.style.height='54px';
+  });
+  el.addEventListener('mouseleave',()=>{
+    ring.style.width='36px';ring.style.height='36px';
+  });
+});
+
+// Scroll progress
+const progress=document.getElementById('progress');
+window.addEventListener('scroll',()=>{
+  const pct=window.scrollY/(document.body.scrollHeight-window.innerHeight)*100;
+  progress.style.width=pct+'%';
+});
+
+// Navbar scroll
+const navbar=document.getElementById('navbar');
+window.addEventListener('scroll',()=>{
+  navbar.classList.toggle('scrolled',window.scrollY>60);
+});
+
+// Mobile nav
+const toggle=document.getElementById('menuToggle');
+const mobileNav=document.getElementById('mobileNav');
+const mClose=document.getElementById('mobileClose');
+toggle.addEventListener('click',()=>mobileNav.classList.add('open'));
+mClose.addEventListener('click',()=>mobileNav.classList.remove('open'));
+document.querySelectorAll('.mobile-link').forEach(l=>l.addEventListener('click',()=>mobileNav.classList.remove('open')));
+
+// Scroll reveal
+const revealEls=document.querySelectorAll('.reveal');
+const revealObserver=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');});
+},{threshold:0.1,rootMargin:'0px 0px -60px 0px'});
+revealEls.forEach(el=>revealObserver.observe(el));
+
+// Counters
+function animateCounter(el){
+  const target=+el.dataset.target;
+  const duration=2000;
+  const start=performance.now();
+  const step=ts=>{
+    const elapsed=ts-start;
+    const progress=Math.min(elapsed/duration,1);
+    const ease=1-Math.pow(1-progress,4);
+    el.textContent=Math.floor(ease*target).toLocaleString();
+    if(progress<1)requestAnimationFrame(step);
+    else el.textContent=target.toLocaleString();
+  };
+  requestAnimationFrame(step);
+}
+const counterObserver=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.counter').forEach(animateCounter);
+      counterObserver.unobserve(e.target);
+    }
+  });
+},{threshold:0.3});
+document.querySelectorAll('.stats-section').forEach(s=>counterObserver.observe(s));
+
+// Testimonials
+const tNav=document.getElementById('tNav');
+tNav.querySelectorAll('.t-nav-item').forEach(item=>{
+  item.addEventListener('click',()=>{
+    const idx=+item.dataset.index;
+    tNav.querySelectorAll('.t-nav-item').forEach(i=>i.classList.remove('active'));
+    item.classList.add('active');
+    document.querySelectorAll('.testimonial').forEach(t=>{
+      t.classList.toggle('active',+t.dataset.index===idx);
+    });
+  });
+});
+// Auto-rotate testimonials
+let tIdx=0;
+setInterval(()=>{
+  tIdx=(tIdx+1)%3;
+  tNav.querySelectorAll('.t-nav-item').forEach(i=>i.classList.remove('active'));
+  tNav.querySelector(`[data-index="${tIdx}"]`).classList.add('active');
+  document.querySelectorAll('.testimonial').forEach(t=>{
+    t.classList.toggle('active',+t.dataset.index===tIdx);
+  });
+},5000);
+
+// Accordion
+document.querySelectorAll('.acc-toggle').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const item=btn.parentElement;
+    const wasOpen=item.classList.contains('open');
+    document.querySelectorAll('.acc-item').forEach(i=>i.classList.remove('open'));
+    if(!wasOpen)item.classList.add('open');
+  });
+});
+
+// Email subscribe
+function handleSubscribe(){
+  const email=document.getElementById('emailInput').value.trim();
+  const re=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if(!re.test(email)){
+    document.getElementById('emailInput').style.borderColor='rgba(200,80,80,0.6)';
+    setTimeout(()=>document.getElementById('emailInput').style.borderColor='',2000);
+    return;
+  }
+  document.getElementById('ctaForm').style.display='none';
+  document.getElementById('formSuccess').style.display='block';
+}
+document.getElementById('emailInput').addEventListener('keydown',e=>{
+  if(e.key==='Enter')handleSubscribe();
+});
+</script>
+</body>
+</html>
